@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>英语期末 · Words in Use 刷题</title>
+  <meta name="description" content="英语期末考试 Words in Use 20页 PPT 原题改编选择题刷题网站，支持顺序刷题、词形辨析模式、模拟考试、错题本、收藏夹与词表速背。" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 顶部栏 -->
+    <header class="topbar">
+      <button class="brand" id="btnHome" type="button" title="返回首页">
+        <span class="brand-badge">W</span>
+        <span class="brand-text">
+          <strong>Words in Use</strong>
+          <small>期末选择题刷题</small>
+        </span>
+      </button>
+
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnSettings" type="button" title="刷题设置" aria-label="刷题设置">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+        <button class="icon-btn" id="btnTheme" type="button" title="切换深色/浅色模式" aria-label="切换主题">
+          <svg id="themeIconSun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+          <svg id="themeIconMoon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 视图 1：首页 -->
+    <main id="viewHome" class="view">
+      <section class="hero">
+        <div class="hero-copy">
+          <span class="pill-tag">20 页 PPT 原题整理 · 共 75 题</span>
+          <h1>英语期末选择题冲刺</h1>
+          <p class="hero-desc">
+            根据老师提供的 <strong>Words in Use</strong> 原题改编为四选一选择题，支持
+            <strong>词框选词</strong>与<strong>词形辨析</strong>双模式，自动记录错题与进度。
+          </p>
+          <div class="hero-cta">
+            <button class="btn btn-primary" id="btnStartAll" type="button">全部 75 题顺序刷</button>
+            <button class="btn btn-secondary" id="btnStartRandom" type="button">随机打乱刷题</button>
+            <button class="btn btn-ghost" id="btnOpenExam" type="button">模拟考试</button>
+          </div>
+        </div>
+
+        <div class="stats-grid" aria-label="学习统计">
+          <div class="stat-card">
+            <span class="stat-label">已掌握</span>
+            <strong class="stat-value" id="statMastered">0 / 75</strong>
+            <div class="mini-bar"><div class="mini-bar-fill" id="statMasteredBar"></div></div>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">正确率</span>
+            <strong class="stat-value" id="statAccuracy">—</strong>
+            <span class="stat-sub" id="statAttempts">累计作答 0 次</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">错题本</span>
+            <strong class="stat-value text-danger" id="statWrong">0</strong>
+            <button class="link-btn" id="btnGoWrong" type="button">专项消灭 →</button>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">收藏夹</span>
+            <strong class="stat-value text-accent" id="statStarred">0</strong>
+            <button class="link-btn" id="btnGoStarred" type="button">考前复盘 →</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 模式切换条 -->
+      <section class="mode-strip">
+        <div class="mode-strip-left">
+          <span class="strip-label">出题模式：</span>
+          <div class="segmented" role="group" aria-label="出题模式">
+            <button type="button" class="seg-btn active" data-qmode="bank">词框选词（贴近原题）</button>
+            <button type="button" class="seg-btn" data-qmode="form">词形辨析（高难陷阱）</button>
+            <button type="button" class="seg-btn" data-qmode="mixed">混合模式</button>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btnOpenVocab" type="button">📖 词表速背 / 原句预览</button>
+      </section>
+
+      <!-- 分单元练习 -->
+      <section class="units-section">
+        <div class="section-head">
+          <h2>按单元专项练习</h2>
+          <span class="section-hint">点击任意一篇直接开刷，进度自动保存在本地浏览器</span>
+        </div>
+        <div class="units-grid" id="unitsGrid"></div>
+      </section>
+
+      <!-- 快捷说明 -->
+      <section class="tips-bar">
+        <div class="tip-item"><strong>原题勘误已标注：</strong>Unit 1 R2 Q1 词框漏印 <code>participants</code>；Unit 4 R1 Q5 词框错印 <code>addicted</code> 实为 <code>dedicated</code>。</div>
+        <div class="tip-item"><strong>键盘快捷键：</strong><code>1-4 / A-D</code> 选答案 · <code>Enter / →</code> 下一题 · <code>←</code> 上一题 · <code>S</code> 收藏 · <code>R</code> 朗读</div>
+      </section>
+    </main>
+
+    <!-- 视图 2：刷题 / 模拟考 -->
+    <main id="viewQuiz" class="view" hidden>
+      <div class="quiz-header">
+        <div class="quiz-header-left">
+          <button class="btn btn-ghost btn-sm" id="btnBackHome" type="button">← 返回</button>
+          <span class="quiz-title" id="quizTitle">全部题目</span>
+          <span class="mode-badge" id="quizModeBadge">词框选词</span>
+        </div>
+        <div class="quiz-header-right">
+          <span class="timer-pill" id="examTimer" hidden>15:00</span>
+          <span class="streak-pill" id="streakPill" hidden>🔥 连对 0</span>
+          <span class="progress-text" id="progressText">1 / 75</span>
+          <button class="btn btn-outline btn-sm" id="btnToggleSheet" type="button">答题卡</button>
+          <button class="btn btn-primary btn-sm" id="btnSubmitExam" type="button" hidden>交卷判分</button>
+        </div>
+      </div>
+
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+
+      <div class="quiz-layout">
+        <article class="question-card" id="questionCard">
+          <div class="q-meta">
+            <div class="q-meta-left">
+              <span class="q-tag" id="qUnitTag">Unit 1 · Reading 1</span>
+              <span class="q-slide" id="qSlideTag">PPT 第 1 页</span>
+              <span class="q-type-tag" id="qTypeTag" hidden>词形辨析</span>
+            </div>
+            <div class="q-meta-right">
+              <button class="chip-btn" id="btnSpeak" type="button" title="朗读句子 (R)">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+                <span>朗读</span>
+              </button>
+              <button class="chip-btn" id="btnStar" type="button" title="收藏题目 (S)">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+                <span id="btnStarText">收藏</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="q-sentence" id="qSentence"></p>
+
+          <div class="options-list" id="optionsList" role="radiogroup" aria-label="选项"></div>
+
+          <!-- 答题解析 -->
+          <div class="explanation-box" id="explanationBox" hidden>
+            <div class="exp-header">
+              <strong id="expVerdict">回答正确</strong>
+              <span class="exp-answer" id="expAnswer"></span>
+            </div>
+            <p class="exp-translation" id="expTranslation"></p>
+            <p class="exp-note" id="expNote" hidden></p>
+            <div class="exp-actions" id="expWrongActions" hidden>
+              <button class="btn btn-ghost btn-sm" id="btnRemoveWrong" type="button">从错题本移出</button>
+            </div>
+          </div>
+
+          <div class="q-footer">
+            <button class="btn btn-ghost" id="btnPrev" type="button">← 上一题</button>
+            <span class="kbd-hint">快捷键：A-D 选答案 · Enter 下一题</span>
+            <button class="btn btn-primary" id="btnNext" type="button">下一题 →</button>
+          </div>
+        </article>
+
+        <!-- 侧边答题卡 -->
+        <aside class="sheet-panel" id="sheetPanel">
+          <div class="sheet-head">
+            <h3>答题卡</h3>
+            <span id="sheetSummary">已答 0 / 0</span>
+          </div>
+          <div class="sheet-legend">
+            <span><i class="dot dot-correct"></i>正确</span>
+            <span><i class="dot dot-wrong"></i>错误</span>
+            <span><i class="dot dot-selected"></i>已选</span>
+            <span><i class="dot dot-star"></i>收藏</span>
+          </div>
+          <div class="sheet-grid" id="sheetGrid"></div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- 视图 3：结算 / 成绩单 -->
+    <main id="viewResult" class="view" hidden>
+      <section class="result-card">
+        <div class="result-score-ring">
+          <strong id="resPercent">0%</strong>
+          <span id="resFraction">0 / 0</span>
+        </div>
+        <h2 id="resTitle">练习完成！</h2>
+        <p class="result-sub" id="resSub">继续保持，重点消灭错题稳稳拿高分。</p>
+        <div class="result-meta" id="resMeta"></div>
+        <div class="result-actions">
+          <button class="btn btn-primary" id="btnRetryWrong" type="button">只刷本次错题</button>
+          <button class="btn btn-secondary" id="btnReviewSession" type="button">回看解析</button>
+          <button class="btn btn-ghost" id="btnRetryAll" type="button">再刷一遍</button>
+          <button class="btn btn-ghost" id="btnResultHome" type="button">返回首页</button>
+        </div>
+      </section>
+      <section class="review-list" id="reviewList"></section>
+    </main>
+
+    <!-- 视图 4：词表速背 -->
+    <main id="viewVocab" class="view" hidden>
+      <div class="vocab-header">
+        <div class="vocab-header-left">
+          <button class="btn btn-ghost btn-sm" id="btnVocabBack" type="button">← 返回首页</button>
+          <h2>词表速背 & 原题核对</h2>
+        </div>
+        <div class="vocab-controls">
+          <input type="search" id="vocabSearch" class="search-input" placeholder="搜索单词、释义或原句..." />
+          <label class="switch-label">
+            <input type="checkbox" id="chkMaskAnswer" />
+            <span>遮住英文自测</span>
+          </label>
+        </div>
+      </div>
+      <div class="unit-tabs" id="vocabUnitTabs"></div>
+      <div class="vocab-content" id="vocabContent"></div>
+    </main>
+  </div>
+
+  <!-- 模拟考试配置弹窗 -->
+  <div class="modal-backdrop" id="examModal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h3>模拟考试设置</h3>
+        <button class="icon-btn" id="btnCloseExamModal" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="form-field">
+          <span>抽题数量</span>
+          <div class="segmented" id="examCountGroup">
+            <button type="button" class="seg-btn" data-count="20">20 题（约 10 分钟）</button>
+            <button type="button" class="seg-btn active" data-count="40">40 题（约 20 分钟）</button>
+            <button type="button" class="seg-btn" data-count="75">全部 75 题</button>
+          </div>
+        </label>
+        <label class="form-field">
+          <span>出题难度</span>
+          <div class="segmented" id="examModeGroup">
+            <button type="button" class="seg-btn active" data-emode="bank">词框选词</button>
+            <button type="button" class="seg-btn" data-emode="form">词形辨析</button>
+            <button type="button" class="seg-btn" data-emode="mixed">混合出题</button>
+          </div>
+        </label>
+        <label class="form-field switch-row">
+          <span>启用倒计时</span>
+          <input type="checkbox" id="chkExamTimer" checked />
+        </label>
+        <p class="modal-tip">模拟考试模式下作答时不显示对错与解析，交卷后统一判分并自动将错题收入错题本。</p>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-ghost" id="btnCancelExam" type="button">取消</button>
+        <button class="btn btn-primary" id="btnStartExamNow" type="button">开始模拟考</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 设置弹窗 -->
+  <div class="modal-backdrop" id="settingsModal" hidden>
+    <div class="modal">
+      <div class="modal-head">
+        <h3>刷题偏好与数据</h3>
+        <button class="icon-btn" id="btnCloseSettingsModal" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <label class="form-field switch-row">
+          <div>
+            <strong>隐藏原题中文括号提示</strong>
+            <small>如 ( 心血管的 )、( 海啸 )，模拟纯英文考场</small>
+          </div>
+          <input type="checkbox" id="chkHideGloss" />
+        </label>
+        <label class="form-field switch-row">
+          <div>
+            <strong>答对后自动跳下一题</strong>
+            <small>延迟 0.9 秒自动跳转，刷题更流畅</small>
+          </div>
+          <input type="checkbox" id="chkAutoNext" />
+        </label>
+        <label class="form-field switch-row">
+          <div>
+            <strong>错题本连续答对 2 次自动移出</strong>
+            <small>巩固记忆，避免重复刷已掌握的题</small>
+          </div>
+          <input type="checkbox" id="chkAutoClearWrong" checked />
+        </label>
+        <label class="form-field switch-row">
+          <div>
+            <strong>选项乱序</strong>
+            <small>每次打开题目随机打乱 A/B/C/D 顺序</small>
+          </div>
+          <input type="checkbox" id="chkShuffleOptions" checked />
+        </label>
+
+        <hr class="divider" />
+
+        <div class="data-actions">
+          <button class="btn btn-outline btn-sm" id="btnExportData" type="button">导出学习记录 (JSON)</button>
+          <button class="btn btn-outline btn-sm" id="btnImportData" type="button">导入学习记录</button>
+          <input type="file" id="importFileInput" accept=".json" hidden />
+          <button class="btn btn-danger-outline btn-sm" id="btnResetData" type="button">重置全部进度</button>
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-primary" id="btnSaveSettings" type="button">完成</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
