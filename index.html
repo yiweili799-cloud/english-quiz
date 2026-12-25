@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>英语期末 · Words in Use 刷题</title>
-  <meta name="description" content="英语期末考试 Words in Use 20页 PPT 原题改编选择题刷题网站，支持顺序刷题、词形辨析模式、模拟考试、错题本、收藏夹与词表速背。" />
+  <meta name="description" content="英语期末考试刷题网站：含 20 页 PPT Words in Use 原题（75题）与期中考试原题（35题，含词汇单选、快速阅读、仔细阅读），共 110 题。" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -34,15 +34,15 @@
     <main id="viewHome" class="view">
       <section class="hero">
         <div class="hero-copy">
-          <span class="pill-tag">20 页 PPT 原题整理 · 共 75 题</span>
-          <h1>英语期末选择题冲刺</h1>
+          <span class="pill-tag">PPT 20 页 + 期中真题 · 共 110 题</span>
+          <h1>英语期末刷题冲刺</h1>
           <p class="hero-desc">
-            根据老师提供的 <strong>Words in Use</strong> 原题改编为四选一选择题，支持
-            <strong>词框选词</strong>与<strong>词形辨析</strong>双模式，自动记录错题与进度。
+            已收录老师提供的 <strong>Words in Use（75 题）</strong>与<strong>期中考试原题（35 题，含快速阅读与仔细阅读）</strong>，自动记录错题、收藏与进度。
           </p>
           <div class="hero-cta">
-            <button class="btn btn-primary" id="btnStartAll" type="button">全部 75 题顺序刷</button>
-            <button class="btn btn-secondary" id="btnStartRandom" type="button">随机打乱刷题</button>
+            <button class="btn btn-primary" id="btnStartAll" type="button">PPT 75 题顺序刷</button>
+            <button class="btn btn-secondary" id="btnStartMidterm" type="button">期中 35 题整套刷</button>
+            <button class="btn btn-ghost" id="btnStartRandom" type="button">PPT 随机刷</button>
             <button class="btn btn-ghost" id="btnOpenExam" type="button">模拟考试</button>
           </div>
         </div>
@@ -50,7 +50,7 @@
         <div class="stats-grid" aria-label="学习统计">
           <div class="stat-card">
             <span class="stat-label">已掌握</span>
-            <strong class="stat-value" id="statMastered">0 / 75</strong>
+            <strong class="stat-value" id="statMastered">0 / 110</strong>
             <div class="mini-bar"><div class="mini-bar-fill" id="statMasteredBar"></div></div>
           </div>
           <div class="stat-card">
@@ -71,23 +71,32 @@
         </div>
       </section>
 
+      <!-- 期中考试原题专区 -->
+      <section class="midterm-section">
+        <div class="section-head">
+          <h2>期中考试原题（35 题）</h2>
+          <span class="section-hint">含词汇单选、快速阅读（段落匹配 & 是非题）、仔细阅读 3 篇 · 保留原卷选项字母</span>
+        </div>
+        <div class="midterm-grid" id="midtermGrid"></div>
+      </section>
+
       <!-- 模式切换条 -->
       <section class="mode-strip">
         <div class="mode-strip-left">
-          <span class="strip-label">出题模式：</span>
+          <span class="strip-label">PPT 出题模式：</span>
           <div class="segmented" role="group" aria-label="出题模式">
             <button type="button" class="seg-btn active" data-qmode="bank">词框选词（贴近原题）</button>
             <button type="button" class="seg-btn" data-qmode="form">词形辨析（高难陷阱）</button>
             <button type="button" class="seg-btn" data-qmode="mixed">混合模式</button>
           </div>
         </div>
-        <button class="btn btn-outline btn-sm" id="btnOpenVocab" type="button">📖 词表速背 / 原句预览</button>
+        <button class="btn btn-outline btn-sm" id="btnOpenVocab" type="button">📖 PPT 词表速背 / 原句预览</button>
       </section>
 
       <!-- 分单元练习 -->
       <section class="units-section">
         <div class="section-head">
-          <h2>按单元专项练习</h2>
+          <h2>PPT · Words in Use（75 题）</h2>
           <span class="section-hint">点击任意一篇直接开刷，进度自动保存在本地浏览器</span>
         </div>
         <div class="units-grid" id="unitsGrid"></div>
@@ -95,8 +104,8 @@
 
       <!-- 快捷说明 -->
       <section class="tips-bar">
-        <div class="tip-item"><strong>原题勘误已标注：</strong>Unit 1 R2 Q1 词框漏印 <code>participants</code>；Unit 4 R1 Q5 词框错印 <code>addicted</code> 实为 <code>dedicated</code>。</div>
-        <div class="tip-item"><strong>键盘快捷键：</strong><code>1-4 / A-D</code> 选答案 · <code>Enter / →</code> 下一题 · <code>←</code> 上一题 · <code>S</code> 收藏 · <code>R</code> 朗读</div>
+        <div class="tip-item"><strong>原题勘误已标注：</strong>PPT Unit 1 R2 Q1 词框漏印 <code>participants</code>；Unit 4 R1 Q5 词框错印 <code>addicted</code> 实为 <code>dedicated</code>；期中第 1 题保留原卷答案 <code>B (humble)</code>。</div>
+        <div class="tip-item"><strong>键盘快捷键：</strong><code>1-6 / A-F</code> 选答案 · <code>Enter / →</code> 下一题 · <code>←</code> 上一题 · <code>S</code> 收藏 · <code>R</code> 朗读</div>
       </section>
     </main>
 
@@ -121,7 +130,16 @@
         <div class="progress-fill" id="progressFill"></div>
       </div>
 
-      <div class="quiz-layout">
+      <div class="quiz-layout" id="quizLayout">
+        <!-- 阅读原文面板（仅阅读题显示） -->
+        <aside class="passage-panel" id="passagePanel" hidden>
+          <div class="passage-head">
+            <strong id="passageTitle">阅读原文</strong>
+            <button class="btn btn-ghost btn-sm" id="btnTogglePassage" type="button">收起</button>
+          </div>
+          <div class="passage-body" id="passageBody"></div>
+        </aside>
+
         <article class="question-card" id="questionCard">
           <div class="q-meta">
             <div class="q-meta-left">
@@ -160,7 +178,7 @@
 
           <div class="q-footer">
             <button class="btn btn-ghost" id="btnPrev" type="button">← 上一题</button>
-            <span class="kbd-hint">快捷键：A-D 选答案 · Enter 下一题</span>
+            <span class="kbd-hint" id="kbdHint">快捷键：A-D 选答案 · Enter 下一题</span>
             <button class="btn btn-primary" id="btnNext" type="button">下一题 →</button>
           </div>
         </article>
@@ -231,15 +249,16 @@
       </div>
       <div class="modal-body">
         <label class="form-field">
-          <span>抽题数量</span>
+          <span>题库与题量</span>
           <div class="segmented" id="examCountGroup">
-            <button type="button" class="seg-btn" data-count="20">20 题（约 10 分钟）</button>
-            <button type="button" class="seg-btn active" data-count="40">40 题（约 20 分钟）</button>
-            <button type="button" class="seg-btn" data-count="75">全部 75 题</button>
+            <button type="button" class="seg-btn" data-exam="ppt-20">PPT 20 题</button>
+            <button type="button" class="seg-btn active" data-exam="ppt-40">PPT 40 题</button>
+            <button type="button" class="seg-btn" data-exam="ppt-75">PPT 全部 75 题</button>
+            <button type="button" class="seg-btn" data-exam="midterm-all">期中整套 35 题</button>
           </div>
         </label>
-        <label class="form-field">
-          <span>出题难度</span>
+        <label class="form-field" id="examModeField">
+          <span>PPT 出题难度</span>
           <div class="segmented" id="examModeGroup">
             <button type="button" class="seg-btn active" data-emode="bank">词框选词</button>
             <button type="button" class="seg-btn" data-emode="form">词形辨析</button>
@@ -314,6 +333,7 @@
   <div class="toast" id="toast" hidden></div>
 
   <script src="data.js"></script>
+  <script src="midterm-data.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

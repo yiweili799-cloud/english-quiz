@@ -2,15 +2,20 @@
   "use strict";
 
   const STORAGE_KEY = "words_in_use_quiz_state_v1";
-  const LABELS = ["A", "B", "C", "D"];
+  const LABELS = ["A", "B", "C", "D", "E", "F"];
   const MODE_NAMES = {
     bank: "词框选词",
     form: "词形辨析",
-    mixed: "混合模式"
+    mixed: "混合模式",
+    original: "原卷选项"
   };
 
   const units = window.QUIZ_UNITS || [];
-  const allQuestions = window.QUIZ_QUESTIONS || [];
+  const pptQuestions = window.QUIZ_QUESTIONS || [];
+  const midtermSections = window.MIDTERM_SECTIONS || [];
+  const midtermPassages = window.MIDTERM_PASSAGES || {};
+  const midtermQuestions = window.MIDTERM_QUESTIONS || [];
+  const allQuestions = [...pptQuestions, ...midtermQuestions];
   const qById = new Map(allQuestions.map((q) => [q.id, q]));
 
   // 默认持久化状态
@@ -68,7 +73,8 @@
   let autoNextTimeout = null;
   let toastTimeout = null;
   let vocabActiveUnit = 0; // 0 = 全部
-  let examDraft = { count: 40, mode: "bank" };
+  let examDraft = { preset: "ppt-40", mode: "bank" };
+  let lastRenderedPassageId = null;
 
   // DOM 简写
   const $ = (id) => document.getElementById(id);
@@ -99,6 +105,9 @@
 
   function renderSentenceWithBlank(q, chosen, revealMode) {
     const text = formatSentenceText(q.sentence);
+    if (!text.includes("____")) {
+      return escapeHtml(text);
+    }
     const parts = text.split("____");
     const safeBefore = escapeHtml(parts[0] || "");
     const safeAfter = escapeHtml(parts.slice(1).join("____") || "");
@@ -123,6 +132,10 @@
   }
 
   function buildOptionsForQuestion(q, mode) {
+    // 期中题保留原卷固定选项顺序（3/4/6 项），保证与参考答案字母一致
+    if (Array.isArray(q.fixedOptions) && q.fixedOptions.length > 0) {
+      return { options: q.fixedOptions.slice(), usedMode: "original" };
+    }
     let usedMode = mode;
     if (mode === "mixed") {
       usedMode = Math.random() < 0.5 ? "bank" : "form";
@@ -140,6 +153,52 @@
     }
     const opts = state.settings.shuffleOptions ? shuffle(unique) : unique;
     return { options: opts, usedMode };
+  }
+
+  function formatPassageParagraphHtml(paraText, highlights) {
+    let html = escapeHtml(paraText);
+    if (Array.isArray(highlights) && highlights.length > 0) {
+      highlights.forEach((kw) => {
+        const safeKw = escapeHtml(kw);
+        html = html.split(safeKw).join(`<span class="passage-kw">${safeKw}</span>`);
+      });
+    }
+    return html;
+  }
+
+  function renderPassagePanel(q, reveal) {
+    const layout = $("quizLayout");
+    const panel = $("passagePanel");
+    if (!q.passageId || !midtermPassages[q.passageId]) {
+      panel.hidden = true;
+      layout.classList.remove("has-passage");
+      lastRenderedPassageId = null;
+      return;
+    }
+
+    const passage = midtermPassages[q.passageId];
+    panel.hidden = false;
+    layout.classList.add("has-passage");
+    $("passageTitle").textContent = passage.title;
+
+    const highlightTarget = q.highlightPara && (q.num <= 15 || reveal) ? q.highlightPara : "";
+
+    const body = $("passageBody");
+    body.innerHTML = passage.paragraphs.map((p) => {
+      const isHi = highlightTarget && p.trim().startsWith(highlightTarget);
+      return `<p class="passage-para${isHi ? " is-highlighted" : ""}">${formatPassageParagraphHtml(p, passage.highlights)}</p>`;
+    }).join("");
+
+    if (lastRenderedPassageId !== q.passageId) {
+      body.scrollTop = 0;
+      lastRenderedPassageId = q.passageId;
+    }
+    if (highlightTarget) {
+      const activePara = body.querySelector(".passage-para.is-highlighted");
+      if (activePara) {
+        activePara.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
+    }
   }
 
   function showToast(msg) {
@@ -209,10 +268,49 @@
       btn.classList.toggle("active", btn.dataset.qmode === state.qmode);
     });
 
+    // 渲染期中考试原题卡片
+    const mtGrid = $("midtermGrid");
+    if (mtGrid) {
+      const mtMasteredAll = midtermQuestions.filter((q) => state.stats[q.id]?.lastCorrect).length;
+      const mtPctAll = midtermQuestions.length ? Math.round((mtMasteredAll / midtermQuestions.length) * 100) : 0;
+
+      const fullCard = `
+        <button type="button" class="midterm-card is-full" data-mt-section="all">
+          <div class="midterm-card-top">
+            <span class="midterm-badge">整套刷题</span>
+            <span class="midterm-card-count">${mtMasteredAll}/${midtermQuestions.length}</span>
+          </div>
+          <strong>期中考试全部原题</strong>
+          <small>词汇 + 快速阅读 + 仔细阅读 3 篇</small>
+          <div class="mini-bar"><div class="mini-bar-fill" style="width:${mtPctAll}%"></div></div>
+        </button>
+      `;
+
+      const sectionCards = midtermSections.map((sec) => {
+        const sQs = midtermQuestions.filter((q) => q.section === sec.id);
+        const sDone = sQs.filter((q) => state.stats[q.id]?.lastCorrect).length;
+        const pct = sQs.length ? Math.round((sDone / sQs.length) * 100) : 0;
+        const tag = sec.passageId ? "含原文" : "单选";
+        return `
+          <button type="button" class="midterm-card" data-mt-section="${escapeHtml(sec.id)}">
+            <div class="midterm-card-top">
+              <span class="midterm-badge">${tag} · ${sQs.length} 题</span>
+              <span class="midterm-card-count">${sDone}/${sQs.length}</span>
+            </div>
+            <strong>${escapeHtml(sec.title)}</strong>
+            <small>${escapeHtml(sec.subtitle)}</small>
+            <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%"></div></div>
+          </button>
+        `;
+      }).join("");
+
+      mtGrid.innerHTML = fullCard + sectionCards;
+    }
+
     // 渲染单元卡片
     const grid = $("unitsGrid");
     grid.innerHTML = units.map((unit) => {
-      const unitQs = allQuestions.filter((q) => q.unit === unit.id);
+      const unitQs = pptQuestions.filter((q) => q.unit === unit.id);
       const unitMastered = unitQs.filter((q) => state.stats[q.id]?.lastCorrect).length;
       const pct = Math.round((unitMastered / unitQs.length) * 100);
 
@@ -354,10 +452,14 @@
       $("streakPill").textContent = `🔥 连对 ${session.streak}`;
     }
 
-    $("qUnitTag").textContent = `Unit ${q.unit} · Reading ${q.reading} · Q${q.num}`;
-    $("qSlideTag").textContent = `PPT 第 ${q.slide} 页`;
+    $("qUnitTag").textContent = q.source === "midterm"
+      ? `${q.sectionLabel} · Q${q.num}`
+      : `Unit ${q.unit} · Reading ${q.reading} · Q${q.num}`;
+    $("qSlideTag").textContent = q.source === "midterm" ? "期中真题" : `PPT 第 ${q.slide} 页`;
     $("qTypeTag").hidden = item.usedMode !== "form";
     $("qTypeTag").textContent = "词形辨析";
+
+    renderPassagePanel(q, reveal);
 
     const isStarred = state.starredIds.includes(q.id);
     $("btnStar").classList.toggle("starred", isStarred);
@@ -365,8 +467,10 @@
 
     $("qSentence").innerHTML = renderSentenceWithBlank(q, item.chosen, reveal);
 
-    // 选项
+    // 选项（长句子或 6 选项时自动切换单列，阅读更舒适）
     const optList = $("optionsList");
+    const useSingleCol = item.options.length > 4 || item.options.some((o) => o.length > 26);
+    optList.classList.toggle("options-single-col", useSingleCol);
     optList.innerHTML = item.options.map((opt, idx) => {
       const classes = ["option-btn"];
       if (reveal) {
@@ -384,6 +488,10 @@
       `;
     }).join("");
 
+    // 更新快捷键提示
+    const maxKey = LABELS[item.options.length - 1] || "D";
+    $("kbdHint").textContent = `快捷键：A-${maxKey} 选答案 · Enter 下一题`;
+
     // 解析
     const expBox = $("explanationBox");
     if (reveal) {
@@ -392,8 +500,9 @@
       expBox.className = `explanation-box ${ok ? "is-correct" : "is-wrong"}`;
       $("expVerdict").textContent = ok ? "✓ 回答正确" : "✗ 回答错误";
       const altText = q.answerAlt ? `（原 PPT 亦可：${q.answerAlt}）` : "";
-      $("expAnswer").textContent = `正确答案：${q.answer}  [${q.pos} ${q.meaning}] ${altText}`;
-      $("expTranslation").textContent = `译文：${q.translation}`;
+      const letterPrefix = q.answerLetter ? `${q.answerLetter} · ` : "";
+      $("expAnswer").textContent = `正确答案：${letterPrefix}${q.answer}  [${q.pos} ${q.meaning}] ${altText}`;
+      $("expTranslation").textContent = q.passageId ? `题干/主旨：${q.translation}` : `译文：${q.translation}`;
 
       if (q.note) {
         $("expNote").hidden = false;
@@ -572,13 +681,19 @@
       const myAnsHtml = ok
         ? `<span class="ans-ok">${escapeHtml(q.answer)}</span>`
         : `<span class="ans-bad">${escapeHtml(item.chosen || "未作答")}</span> → <span class="ans-ok">${escapeHtml(q.answer)}</span>`;
+      const qMeta = q.source === "midterm"
+        ? `${q.sectionLabel} · Q${q.num}（期中真题）`
+        : `Unit ${q.unit} · Reading ${q.reading} · Q${q.num}（PPT 第 ${q.slide} 页）`;
+      const qLine = q.sentence.includes("____")
+        ? escapeHtml(formatSentenceText(q.sentence)).replace("____", `<strong>[${myAnsHtml}]</strong>`)
+        : `${escapeHtml(formatSentenceText(q.sentence))} <strong>[${myAnsHtml}]</strong>`;
       return `
         <div class="review-item ${ok ? "correct" : "wrong"}">
           <div class="review-item-head">
-            <span>Unit ${q.unit} · Reading ${q.reading} · Q${q.num}（PPT 第 ${q.slide} 页）</span>
+            <span>${escapeHtml(qMeta)}</span>
             <span>${ok ? "✓ 正确" : "✗ 错误"}</span>
           </div>
-          <p>${escapeHtml(formatSentenceText(q.sentence)).replace("____", `<strong>[${myAnsHtml}]</strong>`)}</p>
+          <p>${qLine}</p>
           <p style="color:var(--text-muted);font-size:13px">${escapeHtml(q.pos)} ${escapeHtml(q.meaning)} · ${escapeHtml(q.translation)}</p>
           ${q.note ? `<p style="color:var(--accent);font-size:12.5px">${escapeHtml(q.note)}</p>` : ""}
         </div>
@@ -624,7 +739,7 @@
 
     targetUnits.forEach((unit) => {
       unit.readings.forEach((r) => {
-        const rQs = allQuestions.filter((q) => q.unit === unit.id && q.reading === r.reading);
+        const rQs = pptQuestions.filter((q) => q.unit === unit.id && q.reading === r.reading);
         const filteredBank = r.wordBank.filter((w) =>
           !query || w.word.toLowerCase().includes(query) || w.meaning.toLowerCase().includes(query)
         );
@@ -732,10 +847,13 @@
 
     // 首页按钮
     $("btnStartAll").addEventListener("click", () => {
-      startSession({ title: "全部 75 题 · 顺序刷", questions: allQuestions, randomize: false });
+      startSession({ title: "PPT 全部 75 题 · 顺序刷", questions: pptQuestions, randomize: false });
+    });
+    $("btnStartMidterm").addEventListener("click", () => {
+      startSession({ title: "期中考试全部 35 题", questions: midtermQuestions, mode: "original", randomize: false });
     });
     $("btnStartRandom").addEventListener("click", () => {
-      startSession({ title: "全部 75 题 · 随机打乱", questions: allQuestions, randomize: true });
+      startSession({ title: "PPT 75 题 · 随机打乱", questions: pptQuestions, randomize: true });
     });
     $("btnGoWrong").addEventListener("click", () => {
       const wrongQs = state.wrongIds.map((id) => qById.get(id)).filter(Boolean);
@@ -768,13 +886,32 @@
       });
     });
 
+    // 期中考试卡片事件委托
+    $("midtermGrid").addEventListener("click", (e) => {
+      const card = e.target.closest("[data-mt-section]");
+      if (!card) return;
+      const secId = card.dataset.mtSection;
+      if (secId === "all") {
+        startSession({ title: "期中考试全部 35 题", questions: midtermQuestions, mode: "original", randomize: false });
+        return;
+      }
+      const sec = midtermSections.find((s) => s.id === secId);
+      const qs = midtermQuestions.filter((q) => q.section === secId);
+      startSession({
+        title: `期中 · ${sec ? sec.title : secId}`,
+        questions: qs,
+        mode: "original",
+        randomize: false
+      });
+    });
+
     // 单元卡片事件委托
     $("unitsGrid").addEventListener("click", (e) => {
       const startBtn = e.target.closest("[data-start-unit]");
       if (startBtn) {
         const u = Number(startBtn.dataset.startUnit);
         const r = Number(startBtn.dataset.startReading);
-        const qs = allQuestions.filter((q) => q.unit === u && (r === 0 || q.reading === r));
+        const qs = pptQuestions.filter((q) => q.unit === u && (r === 0 || q.reading === r));
         const title = r === 0 ? `Unit ${u} 全部 (${qs.length} 题)` : `Unit ${u} · Reading ${r}`;
         startSession({ title, questions: qs, randomize: false });
         return;
@@ -795,7 +932,13 @@
     });
 
     $("btnToggleSheet").addEventListener("click", () => {
-      document.querySelector(".quiz-layout").classList.toggle("sheet-collapsed");
+      $("quizLayout").classList.toggle("sheet-collapsed");
+    });
+
+    $("btnTogglePassage").addEventListener("click", () => {
+      const panel = $("passagePanel");
+      const collapsed = panel.classList.toggle("is-collapsed");
+      $("btnTogglePassage").textContent = collapsed ? "展开原文" : "收起";
     });
 
     $("btnSubmitExam").addEventListener("click", submitExam);
@@ -897,7 +1040,7 @@
       if (startBtn) {
         const u = Number(startBtn.dataset.startUnit);
         const r = Number(startBtn.dataset.startReading);
-        const qs = allQuestions.filter((q) => q.unit === u && q.reading === r);
+        const qs = pptQuestions.filter((q) => q.unit === u && q.reading === r);
         startSession({ title: `Unit ${u} · Reading ${r}`, questions: qs });
         return;
       }
@@ -913,10 +1056,11 @@
       if (e.target === $("examModal")) $("examModal").hidden = true;
     });
     $("examCountGroup").addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-count]");
+      const btn = e.target.closest("[data-exam]");
       if (!btn) return;
-      examDraft.count = Number(btn.dataset.count);
+      examDraft.preset = btn.dataset.exam;
       $("examCountGroup").querySelectorAll(".seg-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      $("examModeField").hidden = examDraft.preset === "midterm-all";
     });
     $("examModeGroup").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-emode]");
@@ -926,11 +1070,24 @@
     });
     $("btnStartExamNow").addEventListener("click", () => {
       $("examModal").hidden = true;
-      const pool = shuffle(allQuestions).slice(0, examDraft.count);
       const enableTimer = $("chkExamTimer").checked;
+      if (examDraft.preset === "midterm-all") {
+        startSession({
+          title: "模拟考试 · 期中整套 (35 题)",
+          questions: midtermQuestions,
+          mode: "original",
+          isExam: true,
+          randomize: false,
+          timerSeconds: enableTimer ? 45 * 60 : 0
+        });
+        return;
+      }
+      const countMap = { "ppt-20": 20, "ppt-40": 40, "ppt-75": 75 };
+      const count = countMap[examDraft.preset] || 40;
+      const pool = shuffle(pptQuestions).slice(0, count);
       const timerSec = enableTimer ? Math.round(pool.length * 30) : 0; // 每题 30 秒
       startSession({
-        title: `模拟考试 (${pool.length} 题)`,
+        title: `模拟考试 · PPT (${pool.length} 题)`,
         questions: pool,
         mode: examDraft.mode,
         isExam: true,
@@ -980,10 +1137,10 @@
       if (!$("examModal").hidden || !$("settingsModal").hidden) return;
 
       const key = e.key.toLowerCase();
-      if (["1", "2", "3", "4"].includes(key)) {
+      if (["1", "2", "3", "4", "5", "6"].includes(key)) {
         selectOption(Number(key) - 1);
-      } else if (["a", "b", "c", "d"].includes(key)) {
-        selectOption(["a", "b", "c", "d"].indexOf(key));
+      } else if (["a", "b", "c", "d", "e", "f"].includes(key)) {
+        selectOption(["a", "b", "c", "d", "e", "f"].indexOf(key));
       } else if (e.key === "ArrowRight" || e.key === "Enter") {
         e.preventDefault();
         $("btnNext").click();
