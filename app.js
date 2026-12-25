@@ -847,13 +847,13 @@
 
     // 首页按钮
     $("btnStartAll").addEventListener("click", () => {
-      startSession({ title: "PPT 全部 75 题 · 顺序刷", questions: pptQuestions, randomize: false });
+      startSession({ title: "PPT 全部 77 题 · 顺序刷", questions: pptQuestions, randomize: false });
     });
     $("btnStartMidterm").addEventListener("click", () => {
       startSession({ title: "期中考试全部 35 题", questions: midtermQuestions, mode: "original", randomize: false });
     });
     $("btnStartRandom").addEventListener("click", () => {
-      startSession({ title: "PPT 75 题 · 随机打乱", questions: pptQuestions, randomize: true });
+      startSession({ title: "PPT 77 题 · 随机打乱", questions: pptQuestions, randomize: true });
     });
     $("btnGoWrong").addEventListener("click", () => {
       const wrongQs = state.wrongIds.map((id) => qById.get(id)).filter(Boolean);
@@ -1082,7 +1082,7 @@
         });
         return;
       }
-      const countMap = { "ppt-20": 20, "ppt-40": 40, "ppt-75": 75 };
+      const countMap = { "ppt-20": 20, "ppt-40": 40, "ppt-77": pptQuestions.length };
       const count = countMap[examDraft.preset] || 40;
       const pool = shuffle(pptQuestions).slice(0, count);
       const timerSec = enableTimer ? Math.round(pool.length * 30) : 0; // 每题 30 秒

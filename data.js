@@ -1,9 +1,9 @@
-// 英语期末复习题库（共 5 组 × 2 篇 = 10 节，合计 75 道原题）
-// 数据完整核对自老师提供的 20 页 PPT（Words in use）
+// 英语期末复习题库（共 5 组 × 2 篇 = 10 节，合计 77 道原题）
+// 数据核对自老师提供的 20 页 PPT（Words in use）及用户补充的原版截图
 
 window.QUIZ_META = {
   title: "英语期末 · Words in Use 刷题",
-  subtitle: "20 页 PPT 原题改编选择题 · 5 个单元共 75 题",
+  subtitle: "20 页 PPT 原题改编选择题 · 5 个单元共 77 题",
   totalSlides: 20
 };
 
@@ -158,16 +158,15 @@ window.QUIZ_UNITS = [
         unit: 4,
         reading: 2,
         title: "Unit 4 · Reading 2",
-        slides: "PPT 第 15–16 页",
-        errata: "原 PPT 词框有 8 个词，但只出了 6 道题，breed 和 threat 未被用到（可作干扰项）。",
+        slides: "PPT 第 15–16 页（含原版补充 Q7–Q8）",
         wordBank: [
-          { word: "breed", pos: "v.", meaning: "繁殖，饲养（原题未用到）" },
+          { word: "breed", pos: "v.", meaning: "繁殖，培育，饲养" },
           { word: "die out", pos: "phr. v.", meaning: "灭绝，消失" },
           { word: "disrupt", pos: "v.", meaning: "破坏，扰乱" },
           { word: "food chain", pos: "n. phr.", meaning: "食物链" },
           { word: "habitat", pos: "n.", meaning: "栖息地" },
           { word: "shortage", pos: "n.", meaning: "短缺，不足" },
-          { word: "threat", pos: "n.", meaning: "威胁（原题未用到）" },
+          { word: "threat", pos: "n.", meaning: "威胁（Q8 需变复数 threats）" },
           { word: "thrive", pos: "v.", meaning: "兴旺，繁荣，茁壮成长" }
         ]
       }
@@ -1250,6 +1249,40 @@ window.QUIZ_QUESTIONS = [
     note: "后文列举 mountain, desert, jungle 都是自然栖息地；谓语动词为 is，用单数 habitat。",
     distractors: ["food chain", "threat", "shortage"],
     formDistractors: ["habitats", "habit", "inhabitant"]
+  },
+  {
+    id: "4-2-7",
+    unit: 4,
+    reading: 2,
+    num: 7,
+    slide: 16,
+    sentence: "Some people ____ dogs to perform specific tasks, such as hunting, herding, and guarding.",
+    answer: "breed",
+    answerAlt: "",
+    baseWord: "breed",
+    pos: "v.",
+    meaning: "培育，饲养，繁殖",
+    translation: "有些人培育狗来执行特定任务，例如狩猎、放牧和看守。",
+    note: "据原版教材补充（PPT 漏放 Q7–Q8）。主语 Some people 为复数，一般现在时用动词原形 breed（搭配 breed sb./sth. to do sth.）。",
+    distractors: ["disrupt", "thrive", "die out"],
+    formDistractors: ["bred", "breeding", "breeds"]
+  },
+  {
+    id: "4-2-8",
+    unit: 4,
+    reading: 2,
+    num: 8,
+    slide: 16,
+    sentence: "Electronic waste has been regarded as one of the greatest ____ to our planet.",
+    answer: "threats",
+    answerAlt: "",
+    baseWord: "threat",
+    pos: "n.",
+    meaning: "威胁",
+    translation: "电子垃圾一直被视为对我们星球最大的威胁之一。",
+    note: "据原版教材补充（PPT 漏放 Q7–Q8）。结构 one of the + 最高级 + 复数名词，需将 threat 变为复数 threats；固定搭配 threat to ...。",
+    distractors: ["habitats", "shortages", "food chains"],
+    formDistractors: ["threat", "threaten", "threatening"]
   },
 
   // ================= Unit 5 · Reading 1 (Slides 17-18) =================
