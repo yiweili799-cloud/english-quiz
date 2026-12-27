@@ -12,6 +12,7 @@
 
   const units = window.QUIZ_UNITS || [];
   const pptQuestions = window.QUIZ_QUESTIONS || [];
+  const optionGlossary = window.OPTION_GLOSSARY || {};
   const midtermSections = window.MIDTERM_SECTIONS || [];
   const midtermPassages = window.MIDTERM_PASSAGES || {};
   const midtermQuestions = window.MIDTERM_QUESTIONS || [];
@@ -95,6 +96,43 @@
       .replace(/</g, "&lt;")
       .replace(/>/g, "&gt;")
       .replace(/"/g, "&quot;");
+  }
+
+  function getOptionTranslation(q, optText) {
+    if (Array.isArray(q.fixedOptions) && Array.isArray(q.optionTranslations)) {
+      const idx = q.fixedOptions.indexOf(optText);
+      if (idx !== -1 && q.optionTranslations[idx]) return q.optionTranslations[idx];
+    }
+    const key = String(optText || "").toLowerCase();
+    if (optionGlossary[key]) return optionGlossary[key];
+    if (optText === q.answer && q.meaning) return `${q.pos || ""} ${q.meaning}`.trim();
+    return "";
+  }
+
+  function renderOptionGlossaryHtml(q, item) {
+    const rows = item.options.map((opt, idx) => {
+      const zh = getOptionTranslation(q, opt);
+      const isCorrect = opt === q.answer;
+      const isWrongChoice = !isCorrect && opt === item.chosen;
+      const rowCls = isCorrect ? "is-correct" : isWrongChoice ? "is-wrong" : "";
+      const badge = isCorrect
+        ? `<span class="exp-opt-badge">正确答案</span>`
+        : isWrongChoice
+          ? `<span class="exp-opt-badge">你的选择</span>`
+          : "";
+      return `
+        <div class="exp-opt-row ${rowCls}">
+          <span class="exp-opt-key">${LABELS[idx]}</span>
+          <div class="exp-opt-body">
+            <span class="exp-opt-word">${escapeHtml(opt)}</span>
+            ${zh ? `<span class="exp-opt-zh">${escapeHtml(zh)}</span>` : ""}
+            ${badge}
+          </div>
+        </div>
+      `;
+    }).join("");
+    const title = q.passageId ? "各选项译文对照" : "各选项词义对照";
+    return `<div class="exp-options-title">${title}</div>${rows}`;
   }
 
   function formatSentenceText(raw) {
@@ -511,6 +549,10 @@
         $("expNote").hidden = true;
       }
 
+      const expOpts = $("expOptions");
+      expOpts.hidden = false;
+      expOpts.innerHTML = renderOptionGlossaryHtml(q, item);
+
       $("expWrongActions").hidden = !state.wrongIds.includes(q.id);
     } else {
       expBox.hidden = true;
@@ -687,6 +729,14 @@
       const qLine = q.sentence.includes("____")
         ? escapeHtml(formatSentenceText(q.sentence)).replace("____", `<strong>[${myAnsHtml}]</strong>`)
         : `${escapeHtml(formatSentenceText(q.sentence))} <strong>[${myAnsHtml}]</strong>`;
+      const optReviewRows = item.options.map((opt, idx) => {
+        const zh = getOptionTranslation(q, opt);
+        if (!zh) return "";
+        const isCorrect = opt === q.answer;
+        const isWrong = !isCorrect && opt === item.chosen;
+        const cls = isCorrect ? "is-correct" : isWrong ? "is-wrong" : "";
+        return `<div class="exp-opt-row ${cls}"><span class="exp-opt-key">${LABELS[idx]}</span><div class="exp-opt-body"><span class="exp-opt-word">${escapeHtml(opt)}</span><span class="exp-opt-zh">${escapeHtml(zh)}</span></div></div>`;
+      }).filter(Boolean).join("");
       return `
         <div class="review-item ${ok ? "correct" : "wrong"}">
           <div class="review-item-head">
@@ -696,6 +746,7 @@
           <p>${qLine}</p>
           <p style="color:var(--text-muted);font-size:13px">${escapeHtml(q.pos)} ${escapeHtml(q.meaning)} · ${escapeHtml(q.translation)}</p>
           ${q.note ? `<p style="color:var(--accent);font-size:12.5px">${escapeHtml(q.note)}</p>` : ""}
+          ${optReviewRows ? `<div class="exp-options">${optReviewRows}</div>` : ""}
         </div>
       `;
     }).join("");

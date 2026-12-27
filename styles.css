@@ -1056,6 +1056,91 @@ button {
   border-top: 1px dashed var(--border-strong);
 }
 
+.exp-options {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--border-strong);
+  display: grid;
+  gap: 6px;
+}
+
+.exp-options-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-subtle);
+  letter-spacing: 0.02em;
+  margin-bottom: 2px;
+}
+
+.exp-opt-row {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  font-size: 13.5px;
+  line-height: 1.5;
+  padding: 5px 9px;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--text);
+}
+
+[data-theme="dark"] .exp-opt-row {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.exp-opt-row.is-correct {
+  background: var(--success-soft);
+  border: 1px solid var(--success);
+}
+
+.exp-opt-row.is-wrong {
+  background: var(--danger-soft);
+  border: 1px solid var(--danger);
+}
+
+.exp-opt-key {
+  font-weight: 800;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.exp-opt-row.is-correct .exp-opt-key { color: var(--success); }
+.exp-opt-row.is-wrong .exp-opt-key { color: var(--danger); }
+
+.exp-opt-body {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  align-items: baseline;
+}
+
+.exp-opt-word {
+  font-weight: 700;
+}
+
+.exp-opt-zh {
+  color: var(--text-muted);
+}
+
+.exp-opt-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 99px;
+}
+
+.exp-opt-row.is-correct .exp-opt-badge {
+  color: var(--success);
+  background: rgba(27, 127, 77, 0.12);
+}
+
+.exp-opt-row.is-wrong .exp-opt-badge {
+  color: var(--danger);
+  background: rgba(192, 57, 43, 0.12);
+}
+
 .exp-actions {
   margin-top: 10px;
 }

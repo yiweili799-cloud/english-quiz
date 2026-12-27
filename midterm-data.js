@@ -94,7 +94,17 @@ const FAST_MATCH_OPTIONS = [
   "Minimizing exposure"
 ];
 
+const FAST_MATCH_TRANSLATIONS = [
+  "建立物理隔离的工作团队",
+  "个人防护装备",
+  "居家办公政策",
+  "行政/管理控制措施",
+  "建筑空间的工程控制措施",
+  "减少接触/暴露"
+];
+
 const TF_OPTIONS = ["True", "False", "Not mentioned"];
+const TF_TRANSLATIONS = ["正确（与原文相符）", "错误（与原文不符）", "未提及（原文未说明）"];
 
 window.MIDTERM_QUESTIONS = [
   // ================= Part 1: 词汇选择 (1-10) =================
@@ -106,6 +116,7 @@ window.MIDTERM_QUESTIONS = [
     num: 1,
     sentence: "The champion is ____ and speaks highly of the runner-up of the competition at the press conference.",
     fixedOptions: ["curious", "humble", "modest", "cautious"],
+    optionTranslations: ["adj. 好奇的", "adj. 谦逊的，虚心的", "adj. 谦虚的，不张扬的", "adj. 谨慎的，小心的"],
     answer: "humble",
     answerLetter: "B",
     pos: "adj.",
@@ -121,6 +132,7 @@ window.MIDTERM_QUESTIONS = [
     num: 2,
     sentence: "Participation in sports can make a person become ____ in manners.",
     fixedOptions: ["generous", "graceful", "envious", "arrogant"],
+    optionTranslations: ["adj. 慷慨的，大方的", "adj. 优雅的，得体的", "adj. 嫉妒的，羡慕的", "adj. 傲慢的，自大的"],
     answer: "graceful",
     answerLetter: "B",
     pos: "adj.",
@@ -136,6 +148,7 @@ window.MIDTERM_QUESTIONS = [
     num: 3,
     sentence: "The captain of the local baseball team is a ____ person who can forgive the players’ unintentional mistakes all the time.",
     fixedOptions: ["general", "generous", "prominent", "considerate"],
+    optionTranslations: ["adj. 一般的，普遍的", "adj. 宽宏大量的，慷慨的", "adj. 杰出的，显著的", "adj. 体贴的，周到的"],
     answer: "generous",
     answerLetter: "B",
     pos: "adj.",
@@ -151,6 +164,7 @@ window.MIDTERM_QUESTIONS = [
     num: 4,
     sentence: "It is advisable for young people to gain ____ skills through participating in team sports.",
     fixedOptions: ["critical", "prominent", "demanding", "considerable"],
+    optionTranslations: ["adj. 至关重要的，关键的", "adj. 杰出的，著名的", "adj. 要求高的，苛刻的", "adj. 相当大的，可观的"],
     answer: "critical",
     answerLetter: "A",
     pos: "adj.",
@@ -166,6 +180,7 @@ window.MIDTERM_QUESTIONS = [
     num: 5,
     sentence: "Young athletes need a(n) ____ amount of personal experience to truly understand the value of hardship.",
     fixedOptions: ["considerate", "considering", "considerable", "consideration"],
+    optionTranslations: ["adj. 体贴的，周到的", "prep./conj. 考虑到", "adj. 相当大的，可观的", "n. 考虑，体谅"],
     answer: "considerable",
     answerLetter: "C",
     pos: "adj.",
@@ -181,6 +196,7 @@ window.MIDTERM_QUESTIONS = [
     num: 6,
     sentence: "The college campus enjoys the ____ of being the most beautiful in the city.",
     fixedOptions: ["distinction", "distinct", "distinguish", "difference"],
+    optionTranslations: ["n. 殊荣，声望；区别", "adj. 明显的，截然不同的", "v. 区分，辨别", "n. 差异，不同"],
     answer: "distinction",
     answerLetter: "A",
     pos: "n.",
@@ -196,6 +212,7 @@ window.MIDTERM_QUESTIONS = [
     num: 7,
     sentence: "Her efforts were ____ with huge success in her career.",
     fixedOptions: ["awarded", "rewarded", "paid", "praised"],
+    optionTranslations: ["v. 授予，颁发（奖项）", "v. 回报，酬报（付出）", "v. 支付，付给", "v. 表扬，赞扬"],
     answer: "rewarded",
     answerLetter: "B",
     pos: "v.",
@@ -211,6 +228,7 @@ window.MIDTERM_QUESTIONS = [
     num: 8,
     sentence: "The scientist received a(n) ____ at the academic conference, due to his magnificent achievement in medicine.",
     fixedOptions: ["award", "praise", "reward", "forward"],
+    optionTranslations: ["n. 奖项，奖品", "n. 表扬，赞誉", "n. 回报，酬劳", "adv./adj. 向前；向前的"],
     answer: "award",
     answerLetter: "A",
     pos: "n.",
@@ -226,6 +244,7 @@ window.MIDTERM_QUESTIONS = [
     num: 9,
     sentence: "The world record of this event was ____ by an Asian athlete last month.",
     fixedOptions: ["smash", "smashing", "smashed", "smashes"],
+    optionTranslations: ["v. 打破（原形）", "v. 打破（现在分词）", "v. 打破（过去式/过去分词）", "v. 打破（第三人称单数）"],
     answer: "smashed",
     answerLetter: "C",
     pos: "v.",
@@ -241,6 +260,7 @@ window.MIDTERM_QUESTIONS = [
     num: 10,
     sentence: "He is an indecisive and timid guy, so don’t send him on such a(n) ____ assignment!",
     fixedOptions: ["tough", "cough", "craft", "embarrassing"],
+    optionTranslations: ["adj. 棘手的，艰巨的", "n./v. 咳嗽", "n. 工艺，手艺", "adj. 令人尴尬的"],
     answer: "tough",
     answerLetter: "A",
     pos: "adj.",
@@ -260,6 +280,7 @@ window.MIDTERM_QUESTIONS = [
     num: 11,
     sentence: "请为 [III] 段选择最匹配的小标题：",
     fixedOptions: FAST_MATCH_OPTIONS,
+    optionTranslations: FAST_MATCH_TRANSLATIONS,
     answer: "Minimizing exposure",
     answerLetter: "F",
     pos: "匹配",
@@ -277,6 +298,7 @@ window.MIDTERM_QUESTIONS = [
     num: 12,
     sentence: "请为 [IV] 段选择最匹配的小标题：",
     fixedOptions: FAST_MATCH_OPTIONS,
+    optionTranslations: FAST_MATCH_TRANSLATIONS,
     answer: "Creating physically isolated work teams",
     answerLetter: "A",
     pos: "匹配",
@@ -294,6 +316,7 @@ window.MIDTERM_QUESTIONS = [
     num: 13,
     sentence: "请为 [V] 段选择最匹配的小标题：",
     fixedOptions: FAST_MATCH_OPTIONS,
+    optionTranslations: FAST_MATCH_TRANSLATIONS,
     answer: "Engineering controls in spaces",
     answerLetter: "E",
     pos: "匹配",
@@ -311,6 +334,7 @@ window.MIDTERM_QUESTIONS = [
     num: 14,
     sentence: "请为 [VI] 段选择最匹配的小标题：",
     fixedOptions: FAST_MATCH_OPTIONS,
+    optionTranslations: FAST_MATCH_TRANSLATIONS,
     answer: "Administrative controls",
     answerLetter: "D",
     pos: "匹配",
@@ -328,6 +352,7 @@ window.MIDTERM_QUESTIONS = [
     num: 15,
     sentence: "请为 [VII] 段选择最匹配的小标题：",
     fixedOptions: FAST_MATCH_OPTIONS,
+    optionTranslations: FAST_MATCH_TRANSLATIONS,
     answer: "Personal protective equipment",
     answerLetter: "B",
     pos: "匹配",
@@ -345,6 +370,7 @@ window.MIDTERM_QUESTIONS = [
     num: 16,
     sentence: "Both the company and the economy will suffer great losses if people are all kept at home to minimize risk.",
     fixedOptions: TF_OPTIONS,
+    optionTranslations: TF_TRANSLATIONS,
     answer: "True",
     answerLetter: "A",
     pos: "是非",
@@ -362,6 +388,7 @@ window.MIDTERM_QUESTIONS = [
     num: 17,
     sentence: "Some core employees in critical jobs need to get back to the office.",
     fixedOptions: TF_OPTIONS,
+    optionTranslations: TF_TRANSLATIONS,
     answer: "True",
     answerLetter: "A",
     pos: "是非",
@@ -379,6 +406,7 @@ window.MIDTERM_QUESTIONS = [
     num: 18,
     sentence: "There is no need to use air cleaning devices in the building of the company.",
     fixedOptions: TF_OPTIONS,
+    optionTranslations: TF_TRANSLATIONS,
     answer: "False",
     answerLetter: "B",
     pos: "是非",
@@ -396,6 +424,7 @@ window.MIDTERM_QUESTIONS = [
     num: 19,
     sentence: "The building can be de-densified with an extension of operating hours.",
     fixedOptions: TF_OPTIONS,
+    optionTranslations: TF_TRANSLATIONS,
     answer: "True",
     answerLetter: "A",
     pos: "是非",
@@ -413,6 +442,7 @@ window.MIDTERM_QUESTIONS = [
     num: 20,
     sentence: "In addition to wearing masks, employees should be equipped with protective suits and glasses.",
     fixedOptions: TF_OPTIONS,
+    optionTranslations: TF_TRANSLATIONS,
     answer: "Not mentioned",
     answerLetter: "C",
     pos: "是非",
@@ -436,6 +466,12 @@ window.MIDTERM_QUESTIONS = [
       "Students may use text-speak in formal writing.",
       "Columnists tend to use text-speak to gain popularity."
     ],
+    optionTranslations: [
+      "新语言的发展与科技无关。",
+      "科技并没有像许多人认为的那样毁掉语言。",
+      "学生可能会在正式写作中使用网络短信体。",
+      "专栏作家倾向于使用网络短信体来博取关注。"
+    ],
     answer: "Technology is not ruining language as many assume.",
     answerLetter: "B",
     pos: "阅读",
@@ -456,6 +492,12 @@ window.MIDTERM_QUESTIONS = [
       "What we can know about language from the Internet.",
       "An introduction to popular Internet slang terms.",
       "The inevitability of studying language online."
+    ],
+    optionTranslations: [
+      "互联网正在对语言造成什么影响。",
+      "我们能从互联网中了解到关于语言的什么。",
+      "流行网络俚语的介绍。",
+      "在线研究语言的必然性。"
     ],
     answer: "What we can know about language from the Internet.",
     answerLetter: "B",
@@ -478,6 +520,12 @@ window.MIDTERM_QUESTIONS = [
       "They can collect various linguistic resources in a short period.",
       "They can accurately predict the potential change of languages."
     ],
+    optionTranslations: [
+      "他们可以更轻松地研究语言如何变化。",
+      "他们可以节省大量观察语言学习的时间。",
+      "他们可以在短时间内收集各种语言资源。",
+      "他们可以准确预测语言的潜在变化。"
+    ],
     answer: "They can study more easily how language changes.",
     answerLetter: "A",
     pos: "阅读",
@@ -499,6 +547,12 @@ window.MIDTERM_QUESTIONS = [
       "Language experts make great efforts to study their evolution.",
       "Icelandic can help us know about the early version of English."
     ],
+    optionTranslations: [
+      "科技可以用来保存它们的早期版本。",
+      "一千年前它们在起源上是完全相同的。",
+      "语言专家付出了巨大努力研究它们的演变。",
+      "冰岛语可以帮助我们了解早期的英语。"
+    ],
     answer: "Icelandic can help us know about the early version of English.",
     answerLetter: "D",
     pos: "阅读",
@@ -515,6 +569,7 @@ window.MIDTERM_QUESTIONS = [
     num: 25,
     sentence: "What characteristic does English have according to the last paragraph?",
     fixedOptions: ["Changeability.", "Complexity.", "Superiority.", "Standardization."],
+    optionTranslations: ["易变性。", "复杂性。", "优越性。", "标准化。"],
     answer: "Changeability.",
     answerLetter: "A",
     pos: "阅读",
@@ -533,6 +588,7 @@ window.MIDTERM_QUESTIONS = [
     num: 26,
     sentence: "What does the word “renouncing” probably mean?",
     fixedOptions: ["Adopting.", "Developing.", "Giving up.", "Stating publicly."],
+    optionTranslations: ["采纳，采用。", "发展，开发。", "放弃，摒弃。", "公开声明。"],
     answer: "Giving up.",
     answerLetter: "C",
     pos: "词义",
@@ -553,6 +609,12 @@ window.MIDTERM_QUESTIONS = [
       "It is helpful to reduce the cost of construction.",
       "It is much stronger than traditional rammed earth.",
       "It is more sustainable than traditional rammed earth."
+    ],
+    optionTranslations: [
+      "它已在中国被用于建造新住房。",
+      "它有助于降低建筑成本。",
+      "它比传统夯土坚固得多。",
+      "它比传统夯土更具可持续性。"
     ],
     answer: "It is more sustainable than traditional rammed earth.",
     answerLetter: "D",
@@ -575,6 +637,12 @@ window.MIDTERM_QUESTIONS = [
       "It has been reinvented and used in modern constructions.",
       "It has been reinvented today mainly for its sustainable value."
     ],
+    optionTranslations: [
+      "古代它只在中国使用过。",
+      "它主要用于建造宝塔飞檐。",
+      "它已被重新创新并应用于现代建筑。",
+      "如今重新创新它主要是为了其可持续价值。"
+    ],
     answer: "It has been reinvented and used in modern constructions.",
     answerLetter: "C",
     pos: "细节",
@@ -596,6 +664,12 @@ window.MIDTERM_QUESTIONS = [
       "They will help more innovators turn to the tradition.",
       "They will help reduce the impact of climate change on buildings."
     ],
+    optionTranslations: [
+      "它们有可能被用于大型建筑结构。",
+      "它们可能会比现代建筑方法更受欢迎。",
+      "它们将帮助更多创新者转向传统。",
+      "它们将有助于减少气候变化对建筑的影响。"
+    ],
     answer: "They are likely to be used in massive structures.",
     answerLetter: "A",
     pos: "细节",
@@ -616,6 +690,12 @@ window.MIDTERM_QUESTIONS = [
       "The charm of the old: How ancient construction techniques developed gradually.",
       "The invention of tradition: Examples of the creation of old construction techniques.",
       "The continuity of tradition: Examples of the mixture of tradition and innovation."
+    ],
+    optionTranslations: [
+      "古老技术的未来：古代建筑技术如何不断更新。",
+      "古老技术的魅力：古代建筑技术如何逐步发展。",
+      "传统的发明：古代建筑技术的创造示例。",
+      "传统的延续：传统与创新融合的示例。"
     ],
     answer: "The future of the old: How ancient construction techniques are being updated.",
     answerLetter: "A",
@@ -640,6 +720,12 @@ window.MIDTERM_QUESTIONS = [
       "They make it possible for the disabled to be more independent.",
       "They enable older adults to stay in their own homes."
     ],
+    optionTranslations: [
+      "它们为孤立的年轻人提供帮助。",
+      "它们有望减轻人们的开车焦虑。",
+      "它们使残障人士有可能更加独立。",
+      "它们让老年人能够待在自己家里。"
+    ],
     answer: "They make it possible for the disabled to be more independent.",
     answerLetter: "C",
     pos: "细节",
@@ -660,6 +746,12 @@ window.MIDTERM_QUESTIONS = [
       "Updating road conditions.",
       "Automatic emergency braking.",
       "Adaptive cruise control."
+    ],
+    optionTranslations: [
+      "检测低速行驶的车辆。",
+      "更新路况信息。",
+      "自动紧急制动。",
+      "自适应巡航控制。"
     ],
     answer: "Detecting slow-moving cars.",
     answerLetter: "A",
@@ -682,6 +774,12 @@ window.MIDTERM_QUESTIONS = [
       "Because it is undertaking a research on older adults.",
       "Because it intends to improve their quality of life."
     ],
+    optionTranslations: [
+      "因为这一群体的客户基数更大。",
+      "因为老年人有更多时间四处旅行。",
+      "因为它正在开展一项针对老年人的研究。",
+      "因为它旨在改善老年人的生活质量。"
+    ],
     answer: "Because it intends to improve their quality of life.",
     answerLetter: "D",
     pos: "推理",
@@ -703,6 +801,12 @@ window.MIDTERM_QUESTIONS = [
       "It has built an automated test platform.",
       "It has listened to older people about their needs."
     ],
+    optionTranslations: [
+      "它与其他行业的专家进行了合作。",
+      "它整合了最新的人工智能技术。",
+      "它建立了一个自动化测试平台。",
+      "它倾听了老年人关于自身需求的声音。"
+    ],
     answer: "It has listened to older people about their needs.",
     answerLetter: "D",
     pos: "细节",
@@ -723,6 +827,12 @@ window.MIDTERM_QUESTIONS = [
       "The action of allowing everyone to use public spaces freely.",
       "The policy of distributing economic benefits evenly in society.",
       "The act of providing equal access to resources and opportunities for all."
+    ],
+    optionTranslations: [
+      "邀请所有群体加入社会组织的做法。",
+      "允许每个人自由使用公共空间的行为。",
+      "在社会中平均分配经济利益的政策。",
+      "为所有人提供平等获取资源和机会的行为。"
     ],
     answer: "The act of providing equal access to resources and opportunities for all.",
     answerLetter: "D",
