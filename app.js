@@ -131,7 +131,7 @@
         </div>
       `;
     }).join("");
-    const title = q.passageId ? "各选项译文对照" : "各选项词义对照";
+    const title = q.passageId ? "选项翻译" : "各选项词义对照";
     return `<div class="exp-options-title">${title}</div>${rows}`;
   }
 
@@ -202,6 +202,32 @@
       });
     }
     return html;
+  }
+
+  // 期中仔细阅读：逐段中英对照的全文翻译（折叠模块）
+  function renderPassageTranslationHtml(q) {
+    if (!q.passageId) return "";
+    const passage = midtermPassages[q.passageId];
+    if (!passage || !Array.isArray(passage.translation) || !passage.translation.length) return "";
+    const rows = passage.paragraphs.map((en, idx) => {
+      const zh = passage.translation[idx] || "";
+      if (!zh) return "";
+      return `
+        <div class="ft-para">
+          <p class="ft-en">${escapeHtml(en)}</p>
+          <p class="ft-zh"><span class="ft-no">${idx + 1}</span><span>${escapeHtml(zh)}</span></p>
+        </div>`;
+    }).join("");
+    if (!rows) return "";
+    return `
+      <details class="exp-fulltrans">
+        <summary class="exp-fulltrans-head">
+          <span class="exp-fulltrans-name">全文翻译</span>
+          <span class="exp-fulltrans-sub">中英对照 · 共 ${passage.paragraphs.length} 段</span>
+          <span class="exp-fulltrans-arrow" aria-hidden="true"></span>
+        </summary>
+        <div class="exp-fulltrans-body">${rows}</div>
+      </details>`;
   }
 
   function renderPassagePanel(q, reveal) {
@@ -553,6 +579,11 @@
       expOpts.hidden = false;
       expOpts.innerHTML = renderOptionGlossaryHtml(q, item);
 
+      const expPassageTrans = $("expPassageTrans");
+      const passageTransHtml = renderPassageTranslationHtml(q);
+      expPassageTrans.hidden = !passageTransHtml;
+      expPassageTrans.innerHTML = passageTransHtml;
+
       $("expWrongActions").hidden = !state.wrongIds.includes(q.id);
     } else {
       expBox.hidden = true;
@@ -737,6 +768,7 @@
         const cls = isCorrect ? "is-correct" : isWrong ? "is-wrong" : "";
         return `<div class="exp-opt-row ${cls}"><span class="exp-opt-key">${LABELS[idx]}</span><div class="exp-opt-body"><span class="exp-opt-word">${escapeHtml(opt)}</span><span class="exp-opt-zh">${escapeHtml(zh)}</span></div></div>`;
       }).filter(Boolean).join("");
+      const transReviewHtml = renderPassageTranslationHtml(q);
       return `
         <div class="review-item ${ok ? "correct" : "wrong"}">
           <div class="review-item-head">
@@ -747,6 +779,7 @@
           <p style="color:var(--text-muted);font-size:13px">${escapeHtml(q.pos)} ${escapeHtml(q.meaning)} · ${escapeHtml(q.translation)}</p>
           ${q.note ? `<p style="color:var(--accent);font-size:12.5px">${escapeHtml(q.note)}</p>` : ""}
           ${optReviewRows ? `<div class="exp-options">${optReviewRows}</div>` : ""}
+          ${transReviewHtml ? `<div class="exp-passage-trans">${transReviewHtml}</div>` : ""}
         </div>
       `;
     }).join("");

@@ -1145,6 +1145,132 @@ button {
   margin-top: 10px;
 }
 
+/* 解析区 · 全文翻译（逐段中英对照，折叠模块） */
+.exp-passage-trans {
+  margin-top: 12px;
+}
+
+.exp-passage-trans[hidden] {
+  display: none;
+}
+
+.exp-fulltrans {
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.55);
+  overflow: hidden;
+}
+
+[data-theme="dark"] .exp-fulltrans {
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.exp-fulltrans-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.exp-fulltrans-head::-webkit-details-marker {
+  display: none;
+}
+
+.exp-fulltrans-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.exp-fulltrans-name::before {
+  content: "译";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.exp-fulltrans-sub {
+  font-size: 12px;
+  color: var(--text-subtle);
+}
+
+.exp-fulltrans-arrow {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+.exp-fulltrans-arrow::after {
+  content: "展开 ▾";
+}
+
+.exp-fulltrans[open] .exp-fulltrans-arrow::after {
+  content: "收起 ▴";
+}
+
+.exp-fulltrans-body {
+  padding: 2px 12px 12px;
+  border-top: 1px dashed var(--border-strong);
+  display: grid;
+  gap: 12px;
+}
+
+.ft-para {
+  padding-top: 10px;
+}
+
+.ft-para + .ft-para {
+  border-top: 1px dashed var(--border);
+}
+
+.ft-en {
+  margin: 0 0 5px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-subtle);
+}
+
+.ft-zh {
+  margin: 0;
+  display: grid;
+  grid-template-columns: 20px minmax(0, 1fr);
+  gap: 8px;
+  align-items: baseline;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--text);
+}
+
+.ft-no {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--primary);
+  background: var(--primary-soft);
+  transform: translateY(-1px);
+}
+
 .q-footer {
   display: flex;
   align-items: center;
@@ -1377,6 +1503,8 @@ button {
 
 .review-item .ans-ok { color: var(--success); font-weight: 700; }
 .review-item .ans-bad { color: var(--danger); font-weight: 700; text-decoration: line-through; }
+.review-item .ft-en { margin: 0 0 5px; font-size: 12.5px; line-height: 1.65; color: var(--text-subtle); }
+.review-item .ft-zh { margin: 0; font-size: 14px; line-height: 1.8; color: var(--text); }
 
 /* ==================== 词表速背 ==================== */
 .vocab-header {
@@ -1755,5 +1883,15 @@ button {
   }
   .search-input {
     width: 100%;
+  }
+  .exp-fulltrans-head {
+    padding: 9px 10px;
+  }
+  .exp-fulltrans-body {
+    padding: 2px 10px 10px;
+  }
+  .ft-zh {
+    font-size: 13.5px;
+    line-height: 1.75;
   }
 }
