@@ -135,7 +135,10 @@
         <aside class="passage-panel" id="passagePanel" hidden>
           <div class="passage-head">
             <strong id="passageTitle">阅读原文</strong>
-            <button class="btn btn-ghost btn-sm" id="btnTogglePassage" type="button">收起</button>
+            <div class="passage-head-actions">
+              <button class="btn btn-ghost btn-sm" id="btnTogglePassageTrans" type="button" aria-pressed="false" hidden>全文翻译</button>
+              <button class="btn btn-ghost btn-sm" id="btnTogglePassage" type="button">收起</button>
+            </div>
           </div>
           <div class="passage-body" id="passageBody"></div>
         </aside>
@@ -160,6 +163,7 @@
           </div>
 
           <p class="q-sentence" id="qSentence"></p>
+          <p class="q-trans" id="qTrans" hidden></p>
 
           <div class="options-list" id="optionsList" role="radiogroup" aria-label="选项"></div>
 

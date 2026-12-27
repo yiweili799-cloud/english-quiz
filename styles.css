@@ -754,6 +754,19 @@ button {
   line-height: 1.35;
 }
 
+.passage-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.passage-head .btn.is-active {
+  background: var(--primary-soft);
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
 .passage-body {
   padding: 16px 18px;
   overflow-y: auto;
@@ -787,6 +800,70 @@ button {
 
 .passage-panel.is-collapsed .passage-body {
   display: none;
+}
+
+/* 原文面板内的「全文翻译」独立模块（答题前即可展开） */
+.passage-trans {
+  margin-top: 4px;
+  padding: 12px 12px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  border-top: 2px solid var(--primary);
+  background: var(--surface-soft);
+  display: grid;
+  gap: 8px;
+}
+
+.passage-trans[hidden] {
+  display: none;
+}
+
+.passage-trans-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 2px;
+}
+
+.passage-trans-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.passage-trans-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.passage-trans-sub {
+  margin-left: auto;
+  font-size: 11.5px;
+  color: var(--text-subtle);
+  white-space: nowrap;
+}
+
+.passage-trans-para {
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 8px;
+  border-left: 3px solid transparent;
+  font-size: 14px;
+  line-height: 1.85;
+  color: var(--text);
+}
+
+.passage-trans-para.is-highlighted {
+  background: var(--surface-bank);
+  border-left-color: var(--accent);
 }
 
 .passage-panel.is-collapsed {
@@ -875,6 +952,39 @@ button {
   line-height: 1.75;
   margin: 0 0 24px;
   font-weight: 500;
+}
+
+/* 期中阅读题：答题前显示的题干中文翻译 */
+.q-trans {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: -12px 0 22px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border-left: 3px solid var(--primary);
+  background: var(--primary-soft);
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.q-trans[hidden] {
+  display: none;
+}
+
+.q-trans-label {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 7px;
+  border-radius: 99px;
+  background: var(--primary);
+  color: var(--surface);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.65;
 }
 
 .blank-slot {
@@ -1893,5 +2003,16 @@ button {
   .ft-zh {
     font-size: 13.5px;
     line-height: 1.75;
+  }
+  .q-trans {
+    margin: -8px 0 18px;
+    padding: 7px 10px;
+    font-size: 13.5px;
+  }
+  .passage-trans {
+    padding: 10px 10px 8px;
+  }
+  .passage-trans-sub {
+    display: none;
   }
 }

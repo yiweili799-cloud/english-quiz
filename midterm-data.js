@@ -50,6 +50,16 @@ window.MIDTERM_PASSAGES = {
       "[VI] Here, the big picture focus should be on de-densifying your buildings and maintaining social distancing. You can do this through both time and space. By limiting who comes to your office, you’ve already taken one step. You can do more by getting clever with your scheduling. Consider extending operating hours and asking employees to come in shifts. Running a two-shift operation—say, six am to 12 pm, and one pm to seven pm with an hour of deep cleaning in between, instantly cuts the occupant density by half. Not everyone needs to arrive right at the start of their shift. Staggering (使错开) arrival and departure times, even by 10 minutes, can prevent traffic jams at the elevators and common areas. Another option is to alternate work-from-home and office days, using A/B days, so that only half your company is in the building on any one day. This tactic also mitigates (缓解) exposure to rush hour crunches in public transportation.",
       "[VII] The last, and least effective control measure, is personal protective equipment. Employees should be wearing a mask on their way to and from work, and also as they enter the building and walk through common areas and take the elevators. Wearing a mask protects others and the wearer.",
       "[VIII] Finally, remember that no one control strategy is sufficient. You have to think about this in terms of a layered defense, doing everything you can to minimize the risk."
+    ],
+    translation: [
+      "[I] 控制病毒传播及其造成损害的措施，包括大规模检测与定期隔离、检疫相结合。未来几周，一些城市和地区将开始让人员重新回到办公楼，而一些地区可能会反复经历保持社交距离的周期。无论哪种情况，随着员工重返办公室，企业都可以采用一套框架，在不让企业瘫痪、不拖累整体经济的前提下保障人员安全。",
+      "[II] 首先，我们所有人都必须理解——并向员工传达——不存在所谓零风险。目标是使风险最小化，而我们可以通过层层设防的方法来做到这一点，即运用公共卫生领域所称的“控制层级”。控制层级是职业健康领域思考如何保护劳动者免受任何危害（生物的、化学的或其他危害）的方式。控制措施共有五类，按有效性从最有效的底层到最无效的顶层依次排列。",
+      "[III] 第一类也是最有效的控制措施，是尽量减少社交互动。当然，在不久的将来让所有人都待在家里，可以使每个人 100% 安全。但这会让你的公司和经济付出巨大代价。假以时日，你需要开始让人员重新回到办公楼。这意味着你将接受一定程度的风险。",
+      "[IV] 这就把我们带到金字塔的第二层。评估哪些关键的核心员工需要到岗，并组建可以彼此在物理上隔离的工作团队。这样，如果一名员工生病、其密切接触者需要自我隔离，你只需让那一个团队停工两周，而不必让整个公司停摆。",
+      "[V] 下一步是加强建筑抵御疾病的能力。这意味着立即实施一些关键的健康建筑策略。在房间层面，可以考虑使用移动式空气净化器，并研究免接触出入口、电梯、水龙头和马桶冲水等新技术。此外，制定强化的消毒规程、明确规定清洁的位置、时间和频率至关重要，同时还要就这些新规程对保洁人员进行培训。",
+      "[VI] 在这里，总体重点应当是降低建筑内的人员密度并保持社交距离。你可以从时间和空间两方面做到这一点。通过限制进入办公室的人员，你已经迈出了一步。还可以通过巧妙安排日程做得更多。考虑延长办公时间，让员工分班到岗。实行两班制——比如早上六点到中午十二点，下午一点到晚上七点，中间留出一小时进行深度清洁——就能立刻把楼内人员密度降低一半。并非所有人都需要在班次开始时到岗。把到达和离开的时间错开（使错开），哪怕只错开 10 分钟，也能避免电梯和公共区域拥堵。另一种选择是采用 A/B 日轮流居家办公和到办公室上班，这样每天只有一半员工在楼里。这一策略还能缓解（缓解）在公共交通早晚高峰中暴露于拥挤的风险。",
+      "[VII] 最后一类，也是最无效的控制措施，是个人防护装备。员工在上下班途中，以及进入大楼、穿过公共区域和乘坐电梯时，都应佩戴口罩。佩戴口罩既保护他人，也保护佩戴者。",
+      "[VIII] 最后，请记住，没有任何一种单一的控制策略是足够的。你必须从层层设防的角度来考虑，尽其所能把风险降到最低。"
     ]
   },
   "mt-r1": {

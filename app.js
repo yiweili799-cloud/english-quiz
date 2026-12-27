@@ -76,6 +76,7 @@
   let vocabActiveUnit = 0; // 0 = 全部
   let examDraft = { preset: "ppt-40", mode: "bank" };
   let lastRenderedPassageId = null;
+  let passageTransOpen = false;
 
   // DOM 简写
   const $ = (id) => document.getElementById(id);
@@ -230,6 +231,44 @@
       </details>`;
   }
 
+  function hasPassageTranslation(passage) {
+    return !!(passage && Array.isArray(passage.translation) && passage.translation.length);
+  }
+
+  // 阅读原文面板内的「全文翻译」独立模块（答题前即可展开，与解析无关）
+  function renderPassageTransBlock(passage, highlightTarget) {
+    if (!hasPassageTranslation(passage)) return "";
+    const rows = passage.paragraphs.map((en, idx) => {
+      const zh = passage.translation[idx] || "";
+      if (!zh) return "";
+      const tagMatch = String(en).trim().match(/^(\[[IVX0-9]+\])/);
+      const isHi = highlightTarget && tagMatch && tagMatch[1] === highlightTarget;
+      return `<p class="passage-trans-para${isHi ? " is-highlighted" : ""}">${escapeHtml(zh)}</p>`;
+    }).join("");
+    if (!rows) return "";
+    return `
+      <section class="passage-trans" id="passageTrans"${passageTransOpen ? "" : " hidden"}>
+        <div class="passage-trans-head">
+          <span class="passage-trans-badge">译</span>
+          <span class="passage-trans-title">全文翻译</span>
+          <span class="passage-trans-sub">逐段对照 · 随时可看</span>
+        </div>
+        ${rows}
+      </section>`;
+  }
+
+  function syncPassageTransVisibility() {
+    const btn = $("btnTogglePassageTrans");
+    const section = $("passageTrans");
+    if (!btn) return;
+    const hasTrans = !!section;
+    btn.hidden = !hasTrans;
+    btn.classList.toggle("is-active", hasTrans && passageTransOpen);
+    btn.setAttribute("aria-pressed", hasTrans && passageTransOpen ? "true" : "false");
+    btn.textContent = hasTrans && passageTransOpen ? "收起译文" : "全文翻译";
+    if (section) section.hidden = !passageTransOpen;
+  }
+
   function renderPassagePanel(q, reveal) {
     const layout = $("quizLayout");
     const panel = $("passagePanel");
@@ -251,7 +290,8 @@
     body.innerHTML = passage.paragraphs.map((p) => {
       const isHi = highlightTarget && p.trim().startsWith(highlightTarget);
       return `<p class="passage-para${isHi ? " is-highlighted" : ""}">${formatPassageParagraphHtml(p, passage.highlights)}</p>`;
-    }).join("");
+    }).join("") + renderPassageTransBlock(passage, highlightTarget);
+    syncPassageTransVisibility();
 
     if (lastRenderedPassageId !== q.passageId) {
       body.scrollTop = 0;
@@ -438,6 +478,7 @@
       };
     });
 
+    passageTransOpen = false;
     session = {
       title,
       mode,
@@ -530,6 +571,21 @@
     $("btnStarText").textContent = isStarred ? "已收藏" : "收藏";
 
     $("qSentence").innerHTML = renderSentenceWithBlank(q, item.chosen, reveal);
+
+    // 期中阅读题：答题前直接显示题干中文翻译（题干本身为中文的题不重复显示）
+    const qTransEl = $("qTrans");
+    const showQTrans = !reveal
+      && q.source === "midterm"
+      && !!q.passageId
+      && !!q.translation
+      && !/[\u3400-\u9fff]/.test(q.sentence);
+    if (showQTrans) {
+      qTransEl.hidden = false;
+      qTransEl.innerHTML = `<span class="q-trans-label">题干翻译</span><span>${escapeHtml(q.translation)}</span>`;
+    } else {
+      qTransEl.hidden = true;
+      qTransEl.textContent = "";
+    }
 
     // 选项（长句子或 6 选项时自动切换单列，阅读更舒适）
     const optList = $("optionsList");
@@ -1023,6 +1079,21 @@
       const panel = $("passagePanel");
       const collapsed = panel.classList.toggle("is-collapsed");
       $("btnTogglePassage").textContent = collapsed ? "展开原文" : "收起";
+    });
+
+    $("btnTogglePassageTrans").addEventListener("click", () => {
+      if (!$("passageTrans")) return;
+      passageTransOpen = !passageTransOpen;
+      const panel = $("passagePanel");
+      if (passageTransOpen && panel.classList.contains("is-collapsed")) {
+        panel.classList.remove("is-collapsed");
+        $("btnTogglePassage").textContent = "收起";
+      }
+      syncPassageTransVisibility();
+      if (passageTransOpen) {
+        const section = $("passageTrans");
+        if (section) section.scrollIntoView({ block: "nearest", behavior: "smooth" });
+      }
     });
 
     $("btnSubmitExam").addEventListener("click", submitExam);
